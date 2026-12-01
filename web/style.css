@@ -269,7 +269,8 @@ ol.players { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--
 .statements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-6) 0; }
 @media (max-width: 640px) { .statements { grid-template-columns: 1fr; } }
 .statement h2 { margin-bottom: var(--space-4); }
-.statement .flag { display: block; height: 48px; width: auto; }
+/* The flags get their own ground: a keyline keeps the black of the Aboriginal flag from vanishing into a black page. */
+.statement .flag { display: block; height: 48px; outline: 1px solid var(--line); outline-offset: 0; }
 .foot .statement .credit { margin: var(--space-1) 0 var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 
 /* ---- cookie banner: on the page's own ground, so both choices are plain buttons ---- */

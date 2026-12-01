@@ -52,7 +52,7 @@ User-facing copy and styling follow the Nexxus Drako Multimedia design system at
 - Type: Orbitron for display, Exo 2 for body, both self-hosted in `web/fonts/` (SIL OFL, licences included) rather than loaded from Google Fonts, so loading the page makes no third-party request. Flat colour: no gradients or drop shadows.
 - Icons come from the brand icon set (49 icons; `web/icons.ts` carries the ones the page uses, copied path for path). Never emoji.
 - The Acknowledgement of Country and the queer-by-design statement appear in the footer using the exact wording in `values.md` (also copied into `brand/index.html` and `CODE_OF_CONDUCT.md`; keep all three in step). Do not paraphrase them. They sit side by side (stacked on small screens) under the headings "Acknowledgement of Country" and "Queer by design", above the copyright line.
-- Each statement carries its flag, 48px high, with the credit line from `values.md` under it: the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag. Both are the official Wikimedia Commons artwork in `web/flags/`, unaltered. Never redraw, tint or crop them.
+- Each statement carries its flag, 48px high, with the credit line from `values.md` under it: the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag. Both are the official Wikimedia Commons artwork in `web/flags/`, unaltered, which the build draws inline into the page. Never redraw, tint or crop them.
 - Pyra Drake is the lead commentator. Commentary is generated text in that voice, not a recording.
 
 ## Working here

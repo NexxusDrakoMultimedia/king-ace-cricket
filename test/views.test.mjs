@@ -84,8 +84,10 @@ test("the tabs switch between sections", async () => {
   const foot = w.document.querySelector("footer");
   const statements = [...foot.querySelectorAll(".statements .statement")];
   assert.deepEqual(statements.map((s) => s.querySelector("h2").textContent), ["Acknowledgement of Country", "Queer by design"]);
-  assert.deepEqual(statements.map((s) => s.querySelector("img.flag").alt), ["Australian Aboriginal flag", "Intersex-Inclusive Progress Pride flag"]);
-  for (const s of statements) assert.equal(s.querySelector("img.flag").getAttribute("height"), "48");
+  // The flags are drawn inline, so no separate request can be blocked or go stale.
+  assert.deepEqual(statements.map((s) => s.querySelector("svg.flag[role=img]").getAttribute("aria-label")), ["Australian Aboriginal flag", "Intersex-Inclusive Progress Pride flag"]);
+  for (const s of statements) assert.equal(s.querySelector("svg.flag").getAttribute("height"), "48");
+  assert.equal(foot.querySelector("img"), null);
   assert.match(statements[0].querySelector(".credit").textContent, /^Australian Aboriginal flag designed by Harold Thomas\. Vector by Trisreed via Wikimedia Commons, copyrighted free use\.$/);
   assert.match(statements[1].querySelector(".credit").textContent, /^Intersex-Inclusive Progress Pride flag designed by Valentino Vecchietti\. Vector by Nikki via Wikimedia Commons, CC0\.$/);
   assert.ok(foot.textContent.includes("Nexxus Drako Multimedia is created on the stolen lands of the Jagera and Turrbal peoples, in what is now called Brisbane. Sovereignty was never ceded. This always was, and always will be, Aboriginal land. I pay my respects to Jagera and Turrbal Elders past and present, to all Aboriginal and Torres Strait Islander peoples, and to Australian South Sea Islander peoples. Colonisation didn't end; it's ongoing, and I back First Nations-led fights for land back, treaty and truth-telling."));
@@ -390,13 +392,15 @@ test("the pages ship no inline scripts or styles, and the brand fonts are self-h
   assert.match(fontsCss, /font-family: 'Orbitron'/);
   assert.match(fontsCss, /font-family: 'Exo 2'/);
   for (const l of ["OFL-exo2.txt", "OFL-orbitron.txt"]) assert.match(readFileSync(`${OUT}/fonts/${l}`, "utf8"), /SIL OPEN FONT LICENSE/);
-  // The flags are shipped from our own origin, as plain SVG with nothing that could run.
-  for (const [, src] of html.matchAll(/<img[^>]*src="(flags\/[a-z-]+\.svg)"/g)) {
-    const svg = readFileSync(`${OUT}/${src}`, "utf8");
-    assert.match(svg, /<svg/);
-    assert.doesNotMatch(svg, /<script|on[a-z]+=|href=/i, `${src} is plain artwork`);
+  // The flags are inlined from the official artwork with the drawing copied unchanged, and nothing that could run.
+  for (const file of ["aboriginal-flag", "intersex-inclusive-pride-flag"]) {
+    const art = readFileSync(`web/flags/${file}.svg`, "utf8");
+    const body = art.slice(art.indexOf(">", art.indexOf("<svg")) + 1).trim();
+    assert.ok(html.includes(body), `${file} artwork is inlined unchanged`);
+    assert.doesNotMatch(art, /<script|\son[a-z]+=|href=/i, `${file} is plain artwork`);
   }
-  assert.equal([...html.matchAll(/src="flags\//g)].length, 2);
+  assert.equal([...html.matchAll(/<svg class="flag"/g)].length, 2);
+  assert.doesNotMatch(html, /src="flags\//);
 });
 
 test("page copy uses no em dashes or middle-dot separators (design system voice)", () => {
