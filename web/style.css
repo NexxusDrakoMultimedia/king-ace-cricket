@@ -265,6 +265,12 @@ ol.players { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--
 .foot { padding: var(--space-6) var(--space-4); max-width: 1120px; margin: 0 auto; border-top: 1px solid var(--line); }
 .foot p { margin: var(--space-1) 0 var(--space-4); font-size: 14px; line-height: 20px; color: var(--ink-muted); max-width: 80ch; }
 .foot .eyebrow { margin-top: var(--space-4); }
+/* The two statements side by side, stacked on small screens, each flag 48px high with its credit under it. */
+.statements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-6) 0; }
+@media (max-width: 640px) { .statements { grid-template-columns: 1fr; } }
+.statement h2 { margin-bottom: var(--space-4); }
+.statement .flag { display: block; height: 48px; width: auto; }
+.foot .statement .credit { margin: var(--space-1) 0 var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 
 /* ---- cookie banner: on the page's own ground, so both choices are plain buttons ---- */
 .consent {

@@ -97,7 +97,7 @@ function summaryText(): string {
     const first = line(0);
     const second = line(1);
     const verdict = result.winner === null ? "Match tied." : `${result.winner === a.battingTeam.id ? a.battingTeam.name : b.battingTeam.name} won ${result.margin}.`;
-    return `${first.text} · ${second.text}. ${verdict}`;
+    return `${first.text}, ${second.text}. ${verdict}`;
   }
   if (inn === 0) {
     const cur = line(0, pos);
@@ -109,7 +109,7 @@ function summaryText(): string {
   const cur = line(1, pos);
   const need = first.runs + 1 - cur.runs;
   const left = cfg.soloOvers * cfg.ballsPerOver - cur.balls;
-  return `${first.text} · ${cur.text} after ${oversText(cur.balls, cfg.ballsPerOver)} overs. Need ${plural(need, "run")} from ${plural(left, "ball")}.`;
+  return `${first.text}, ${cur.text} after ${oversText(cur.balls, cfg.ballsPerOver)} overs. Need ${plural(need, "run")} from ${plural(left, "ball")}.`;
 }
 
 function draw(): void {
@@ -291,7 +291,7 @@ async function renderMatchList(): Promise<void> {
         const state = !done ? "in progress" : result ? (result.winner === null ? "tied" : "complete") : "complete";
         return `<li${m.id === match.id ? ' class="current"' : ""}>
           <span class="grow">${scores}
-            <small>${esc(state)} · seed ${m.seed} · ${esc(when)}</small></span>
+            <small>${esc(state)}, seed ${m.seed}, ${esc(when)}</small></span>
           <button type="button" class="secondary small" data-action="match-open" data-id="${esc(m.id)}">Open</button>
           <button type="button" class="ghost small" data-action="match-delete" data-id="${esc(m.id)}" aria-label="Delete match">Delete</button></li>`;
       })

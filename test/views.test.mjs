@@ -80,8 +80,17 @@ test("the tabs switch between sections", async () => {
     assert.equal(w.document.querySelectorAll(".view:not([hidden])").length, 1);
   }
   assert.match($(w, "viewSolo").textContent, /Play ball/);
-  assert.match(w.document.querySelector("footer").textContent, /stolen lands of the Jagera and Turrbal peoples/);
-  assert.match(w.document.querySelector("footer").textContent, /queer-run and queer-made/);
+  // The statements, word for word from the design system's values.md, each with its flag and credit.
+  const foot = w.document.querySelector("footer");
+  const statements = [...foot.querySelectorAll(".statements .statement")];
+  assert.deepEqual(statements.map((s) => s.querySelector("h2").textContent), ["Acknowledgement of Country", "Queer by design"]);
+  assert.deepEqual(statements.map((s) => s.querySelector("img.flag").alt), ["Australian Aboriginal flag", "Intersex-Inclusive Progress Pride flag"]);
+  for (const s of statements) assert.equal(s.querySelector("img.flag").getAttribute("height"), "48");
+  assert.match(statements[0].querySelector(".credit").textContent, /^Australian Aboriginal flag designed by Harold Thomas\. Vector by Trisreed via Wikimedia Commons, copyrighted free use\.$/);
+  assert.match(statements[1].querySelector(".credit").textContent, /^Intersex-Inclusive Progress Pride flag designed by Valentino Vecchietti\. Vector by Nikki via Wikimedia Commons, CC0\.$/);
+  assert.ok(foot.textContent.includes("Nexxus Drako Multimedia is created on the stolen lands of the Jagera and Turrbal peoples, in what is now called Brisbane. Sovereignty was never ceded. This always was, and always will be, Aboriginal land. I pay my respects to Jagera and Turrbal Elders past and present, to all Aboriginal and Torres Strait Islander peoples, and to Australian South Sea Islander peoples. Colonisation didn't end; it's ongoing, and I back First Nations-led fights for land back, treaty and truth-telling."));
+  assert.ok(foot.textContent.includes("Nexxus Drako Multimedia is queer-run and queer-made. Trans, nonbinary, intersex, asexual, aromantic, bi, pan, lesbian, gay and every other queer voice is welcome here, and actively backed. Not tolerated, backed. Transphobia, intersexphobia, homophobia, biphobia, acephobia and any other bigotry get you removed, no warnings and no debate. Trans rights are human rights."));
+  assert.ok(foot.querySelector(".statements").compareDocumentPosition(foot.lastElementChild.previousElementSibling) & w.Node.DOCUMENT_POSITION_FOLLOWING, "the statements sit above the copyright line");
   assert.equal(w.document.querySelector('.tab[data-view="systems"]'), null, "tiered league systems are gone");
 });
 
@@ -381,6 +390,19 @@ test("the pages ship no inline scripts or styles, and the brand fonts are self-h
   assert.match(fontsCss, /font-family: 'Orbitron'/);
   assert.match(fontsCss, /font-family: 'Exo 2'/);
   for (const l of ["OFL-exo2.txt", "OFL-orbitron.txt"]) assert.match(readFileSync(`${OUT}/fonts/${l}`, "utf8"), /SIL OPEN FONT LICENSE/);
+  // The flags are shipped from our own origin, as plain SVG with nothing that could run.
+  for (const [, src] of html.matchAll(/<img[^>]*src="(flags\/[a-z-]+\.svg)"/g)) {
+    const svg = readFileSync(`${OUT}/${src}`, "utf8");
+    assert.match(svg, /<svg/);
+    assert.doesNotMatch(svg, /<script|on[a-z]+=|href=/i, `${src} is plain artwork`);
+  }
+  assert.equal([...html.matchAll(/src="flags\//g)].length, 2);
+});
+
+test("page copy uses no em dashes or middle-dot separators (design system voice)", () => {
+  for (const f of ["index.html", "main.js"]) {
+    assert.doesNotMatch(readFileSync(`${OUT}/${f}`, "utf8"), /[—·]/, `${f} has an em dash or a middle dot`);
+  }
 });
 
 test("a cup shows its bracket, and a tie opens its scorecard with charts", async () => {

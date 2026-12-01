@@ -75,7 +75,7 @@ function teamDetail(t: TeamRecord, ratings: Map<string, RatingRow>, p: Profiles,
 
 function playerDetail(pl: PlayerRecord): string {
   const s = pl.stats;
-  return `<p class="eyebrow">${link("teams", pl.teamId, pl.teamName)} · batting number ${pl.slot + 1}</p><h2>${esc(pl.name)}</h2>
+  return `<p class="eyebrow">${link("teams", pl.teamId, pl.teamName)}, batting number ${pl.slot + 1}</p><h2>${esc(pl.name)}</h2>
     <div class="statgrid">${stat("Innings", s.innings)}${stat("Runs", s.runs)}${stat("Highest", `${s.highest}${s.highestNotOut ? "*" : ""}`)}${stat("Average", f1(average(s)))}${stat("Strike rate", f1(strikeRate(s)))}${stat("Fifties", s.fifties)}${stat("Hundreds", s.hundreds)}${stat("Fours", s.fours)}${stat("Sixes", s.sixes)}${stat("Ducks", s.ducks)}${stat("Player of the match", s.potm)}</div>
     <h3>Honours</h3>${honours(pl.honours)}`;
 }
@@ -102,16 +102,16 @@ function listHtml(): string {
     items = [...profiles.teams.values()]
       .filter((t) => match(t.name))
       .sort((a, b) => b.titles - a.titles || (ratings.get(b.teamId)?.elo ?? 0) - (ratings.get(a.teamId)?.elo ?? 0) || a.name.localeCompare(b.name))
-      .map((t) => `<li><span class="grow">${link("teams", t.teamId, t.name)}<small>${t.won}-${t.lost}-${t.tied}${t.titles ? ` · ${t.titles} title${t.titles === 1 ? "" : "s"}` : ""}</small></span></li>`);
+      .map((t) => `<li><span class="grow">${link("teams", t.teamId, t.name)}<small>${t.won}-${t.lost}-${t.tied}${t.titles ? `, ${t.titles} title${t.titles === 1 ? "" : "s"}` : ""}</small></span></li>`);
   } else if (tab === "players") {
     items = [...profiles.players.values()]
       .filter((p) => p.stats.innings > 0 && (match(p.name) || match(p.teamName)))
       .sort((a, b) => b.stats.runs - a.stats.runs || a.name.localeCompare(b.name))
-      .map((p) => `<li><span class="grow">${link("players", p.key, p.name)}<small>${esc(p.teamName)} · ${p.stats.runs} runs${p.honours.length ? ` · ${p.honours.length} honour${p.honours.length === 1 ? "" : "s"}` : ""}</small></span></li>`);
+      .map((p) => `<li><span class="grow">${link("players", p.key, p.name)}<small>${esc(p.teamName)}, ${p.stats.runs} runs${p.honours.length ? `, ${p.honours.length} honour${p.honours.length === 1 ? "" : "s"}` : ""}</small></span></li>`);
   } else {
     items = [...profiles.competitions.values()]
       .filter((c) => match(c.name))
-      .map((c) => `<li><span class="grow">${link("competitions", c.id, c.name)}<small>${c.complete ? "complete" : "in progress"} · ${c.matches} matches</small></span></li>`);
+      .map((c) => `<li><span class="grow">${link("competitions", c.id, c.name)}<small>${c.complete ? "complete" : "in progress"}, ${c.matches} matches</small></span></li>`);
   }
   const shown = items.slice(0, 150);
   return `${shown.join("") || `<li class="none">Nothing here yet. Records fill in as matches are played.</li>`}${items.length > shown.length ? `<li class="none">Showing ${shown.length} of ${items.length}. Search to narrow it down.</li>` : ""}`;

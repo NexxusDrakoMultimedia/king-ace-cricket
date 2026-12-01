@@ -80,7 +80,7 @@ function seriesBar(): string {
 
 function header(): string {
   const { comp, fixture } = v!;
-  return `<p class="eyebrow">${esc(comp.name)} · ${esc(fixture.label)}</p>
+  return `<p class="eyebrow">${esc(comp.name)}: ${esc(fixture.label)}</p>
     <h2>${teamName(comp, fixture.a)} v ${teamName(comp, fixture.b)}</h2>
     ${v!.consistent ? "" : `<p class="badge warning">${icon("warning", 16)} This replay no longer matches the saved result, because the rules changed after it was played.</p>`}`;
 }
@@ -98,7 +98,7 @@ function gameResult(g: PlayedMatch): string {
   const { comp } = v!;
   const [a, b] = g.result.innings;
   const verdict = g.result.winner === null ? "Tied" : `${esc(teamOf(comp, g.result.winner).name)} won ${/^(by|\d)/.test(g.result.margin) ? esc(g.result.margin) : `(${esc(g.result.margin)})`}`;
-  return `${esc(teamOf(comp, a.teamId).name)} ${a.runs}/${a.wickets} · ${esc(teamOf(comp, b.teamId).name)} ${b.runs}/${b.wickets}. ${verdict}.`;
+  return `${esc(teamOf(comp, a.teamId).name)} ${a.runs}/${a.wickets}, ${esc(teamOf(comp, b.teamId).name)} ${b.runs}/${b.wickets}. ${verdict}.`;
 }
 
 // ---- scorecard ----
@@ -132,9 +132,9 @@ function sceneIntro(): string {
   const { comp, fixture } = v!;
   const g = game();
   const first = g.result.innings[0].teamId;
-  const strength = comp.settings.strength ? ` · Strength ${teamOf(comp, fixture.a).strength ?? 0} v ${teamOf(comp, fixture.b).strength ?? 0}` : "";
+  const strength = comp.settings.strength ? `. Strength ${teamOf(comp, fixture.a).strength ?? 0} v ${teamOf(comp, fixture.b).strength ?? 0}` : "";
   const part = v!.games.length > 1 ? `Game ${v!.gi + 1} of the series` : fixture.label;
-  return `<section class="scene"><p class="detail">${esc(comp.name)} · ${esc(fixture.label)}</p>
+  return `<section class="scene"><p class="detail">${esc(comp.name)}: ${esc(fixture.label)}</p>
     <h2 class="title">${teamName(comp, fixture.a)} v ${teamName(comp, fixture.b)}</h2>
     <p class="sub">${esc(part)}. ${teamName(comp, first)} bat first.</p>
     <p class="detail">Commentary: ${esc(LEAD_COMMENTATOR.name)}${strength}</p>
@@ -154,7 +154,7 @@ function liveHtml(): string {
   const sb = buildScorebook(team, log.slice(0, v.pos), comp.config);
   const t = sb.total;
   const total = comp.config.soloOvers * comp.config.ballsPerOver;
-  let meta = `${esc(t.oversText)} overs · ${t.runRate.toFixed(2)} an over`;
+  let meta = `${esc(t.oversText)} overs, ${t.runRate.toFixed(2)} an over`;
   if (v.inn === 1) {
     const target = g.result.innings[0].runs + 1;
     meta = `Target ${target}. Need ${Math.max(0, target - t.runs)} from ${total - t.balls} balls`;
@@ -198,7 +198,7 @@ function drawResult(): string {
   const g = game();
   const { comp } = v!;
   const title = g.result.winner === null ? "Tied" : `${esc(teamOf(comp, g.result.winner).name)} win`;
-  const series = v!.games.length > 1 ? `<p class="detail">Series: ${esc(v!.fixture.result!.margin)}${v!.gi < v!.games.length - 1 ? ` · ${v!.games.length - v!.gi - 1} more game${v!.games.length - v!.gi - 1 === 1 ? "" : "s"}` : ""}</p>` : "";
+  const series = v!.games.length > 1 ? `<p class="detail">Series: ${esc(v!.fixture.result!.margin)}${v!.gi < v!.games.length - 1 ? `, ${v!.games.length - v!.gi - 1} more game${v!.games.length - v!.gi - 1 === 1 ? "" : "s"}` : ""}</p>` : "";
   const next = v!.gi < v!.games.length - 1 ? `<button type="button" class="primary" data-action="mv-game" data-gi="${v!.gi + 1}" data-play="1">Next game</button>` : "";
   return `${header()}${seriesBar()}<section class="scene"><p class="detail">Full time</p>
     <h2 class="title">${title}</h2><p class="sub">${gameResult(g)}</p><p class="detail">${potmLine(g)}</p>${series}
