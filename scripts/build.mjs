@@ -50,12 +50,24 @@ function headers() {
     .replace("{{IMG}}", gaId ? " https://*.google-analytics.com https://*.googletagmanager.com" : "");
 }
 
+/**
+ * Draws each footer flag inline from its official artwork in web/flags/, so it shows even where a
+ * separate image request would be blocked or cached stale. Only the root <svg> tag gains attributes
+ * (size, class, accessible name); the artwork inside is copied unchanged.
+ */
+function inlineFlags(html) {
+  return html.replace(/<img class="flag" src="flags\/([a-z-]+)\.svg" width="(\d+)" height="(\d+)" alt="([^"]+)">/g, (_, file, w, h, alt) => {
+    const svg = readFileSync(`web/flags/${file}.svg`, "utf8").replace(/^<\?xml[^>]*\?>\s*/, "").trim();
+    if (/<script|\son[a-z]+=|href=/i.test(svg)) throw new Error(`web/flags/${file}.svg must be plain artwork`);
+    return svg.replace(/^<svg /, `<svg class="flag" width="${w}" height="${h}" role="img" aria-label="${alt}" `);
+  });
+}
+
 const copyStatic = () => {
   mkdirSync(out, { recursive: true });
-  cpSync("web/index.html", `${out}/index.html`);
+  writeFileSync(`${out}/index.html`, inlineFlags(readFileSync("web/index.html", "utf8")));
   cpSync("web/fonts.css", `${out}/fonts.css`);
   cpSync("web/fonts", `${out}/fonts`, { recursive: true }); // self-hosted brand fonts
-  cpSync("web/flags", `${out}/flags`, { recursive: true }); // official flag artwork, unaltered
   cpSync("web/tokens.css", `${out}/tokens.css`);
   cpSync("web/style.css", `${out}/style.css`);
   writeFileSync(`${out}/_headers`, headers());

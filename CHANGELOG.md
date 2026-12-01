@@ -11,6 +11,9 @@ The live site at `kac.nexxusdrako.au` is deployed from `master` as changes land,
 - The footer shows the two statements side by side (stacked on phones), each with its flag: the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag, using the official artwork with credits.
 - Score lines and details no longer use `·` separators: "Kestrels 140/6, Wolves 138/9." and "League: Round 3".
 
+### Fixed
+- The pride flag failed to show in some browsers. Both footer flags are now drawn inline in the page instead of loaded as separate images, and they sit on a keyline so the black half of the Aboriginal flag no longer disappears into the dark theme.
+
 ## [0.1.0] - 2026-11-22
 
 First public release.
