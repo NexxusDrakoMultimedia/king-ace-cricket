@@ -32,7 +32,7 @@ export function statusBadge(comp: Competition): string {
   return `<span class="badge warning">${icon("clock", 16)} ${played} of ${comp.fixtures.length}+ played</span>`;
 }
 
-/** "Kestrels 140/6 · Wolves 138/9. Kestrels won by 2 runs." */
+/** "Kestrels 140/6, Wolves 138/9. Kestrels won by 2 runs." */
 export function resultLine(comp: Competition, f: Fixture): string {
   const r = f.result;
   if (!r) return "";
@@ -42,7 +42,7 @@ export function resultLine(comp: Competition, f: Fixture): string {
     r.winner === null
       ? "Tied"
       : `<span class="win">${teamName(comp, r.winner)}</span> won ${/^(by|\d)/.test(r.margin) ? esc(r.margin) : `(${esc(r.margin)})`}`;
-  return `${score(a)} · ${score(b)}. ${verdict}.`;
+  return `${score(a)}, ${score(b)}. ${verdict}.`;
 }
 
 /** A league table, or one Worlds group's (`ids`). The top `spots` rows are marked as going through. */

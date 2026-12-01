@@ -136,7 +136,7 @@ export function renderScorebook(sb: Scorebook, info: SheetInfo): string {
         <tfoot>
           <tr class="extras"><td></td><td>Extras</td><td colspan="2" class="ink">none (no byes, wides or no-balls in this game)</td><td class="num ink">0</td><td colspan="3"></td></tr>
           <tr class="total"><td></td><td>Total</td>
-            <td colspan="2" class="ink">${t.runs} for ${t.wickets} <small>(${esc(t.oversText)} overs, ${t.runRate.toFixed(2)} an over) · ${status}</small></td>
+            <td colspan="2" class="ink">${t.runs} for ${t.wickets} <small>(${esc(t.oversText)} overs, ${t.runRate.toFixed(2)} an over), ${status}</small></td>
             <td class="num ink big">${t.runs}</td><td colspan="3"></td></tr>
         </tfoot>
       </table>

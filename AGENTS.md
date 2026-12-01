@@ -46,11 +46,13 @@ Do not run `npm ci --dry-run`: on npm 9 it deletes `node_modules`.
 
 User-facing copy and styling follow the Nexxus Drako Multimedia design system at <https://github.com/NexxusDrakoMultimedia/design-system>. Read its README and `values.md` before changing the look or the wording.
 
-- Voice: first person, warm and direct, Australian English (colour, organise), uppercase display lines, sentence-case running text, no emoji as decoration. "Cryptid", never "gremlin".
+- Voice: first person, warm and direct, plain words and short sentences, Australian English (colour, organise, licence), times in AEST, uppercase display lines, sentence-case running text, no emoji as decoration. "Cryptid", never "gremlin". Pyra's pronouns are she/her, they/them and fae/faer.
+- No em dashes and no `·` separators in copy: use a full stop, a comma, a colon or brackets. A test checks the built page for both.
 - Colour: maroon and gold only, plus black and white. Dark is the primary theme. Never gold text on white. Status colours are colour-blind safe and always carry an icon and a word.
 - Type: Orbitron for display, Exo 2 for body, both self-hosted in `web/fonts/` (SIL OFL, licences included) rather than loaded from Google Fonts, so loading the page makes no third-party request. Flat colour: no gradients or drop shadows.
-- Icons come from the brand icon set. Never emoji.
-- The Acknowledgement of Country and the queer-by-design statement appear on the page using the exact wording in `values.md`. Do not paraphrase them. Do not redraw the pride flag; use the official artwork only.
+- Icons come from the brand icon set (49 icons; `web/icons.ts` carries the ones the page uses, copied path for path). Never emoji.
+- The Acknowledgement of Country and the queer-by-design statement appear in the footer using the exact wording in `values.md` (also copied into `brand/index.html` and `CODE_OF_CONDUCT.md`; keep all three in step). Do not paraphrase them. They sit side by side (stacked on small screens) under the headings "Acknowledgement of Country" and "Queer by design", above the copyright line.
+- Each statement carries its flag, 48px high, with the credit line from `values.md` under it: the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag. Both are the official Wikimedia Commons artwork in `web/flags/`, unaltered. Never redraw, tint or crop them.
 - Pyra Drake is the lead commentator. Commentary is generated text in that voice, not a recording.
 
 ## Working here

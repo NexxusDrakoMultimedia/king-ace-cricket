@@ -55,6 +55,7 @@ const copyStatic = () => {
   cpSync("web/index.html", `${out}/index.html`);
   cpSync("web/fonts.css", `${out}/fonts.css`);
   cpSync("web/fonts", `${out}/fonts`, { recursive: true }); // self-hosted brand fonts
+  cpSync("web/flags", `${out}/flags`, { recursive: true }); // official flag artwork, unaltered
   cpSync("web/tokens.css", `${out}/tokens.css`);
   cpSync("web/style.css", `${out}/style.css`);
   writeFileSync(`${out}/_headers`, headers());
