@@ -71,6 +71,9 @@ const copyStatic = () => {
   cpSync("web/tokens.css", `${out}/tokens.css`);
   cpSync("web/style.css", `${out}/style.css`);
   writeFileSync(`${out}/_headers`, headers());
+  cpSync("web/robots.txt", `${out}/robots.txt`);
+  cpSync("web/sitemap.xml", `${out}/sitemap.xml`);
+  cpSync("brand/social/og-card.png", `${out}/og-card.png`); // link-preview image named in index.html
 };
 if (!serve) rmSync(out, { recursive: true, force: true }); // no stale files in a deploy
 copyStatic();

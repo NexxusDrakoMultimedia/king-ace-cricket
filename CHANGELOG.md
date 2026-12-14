@@ -6,6 +6,9 @@ The live site at `kac.nexxusdrako.au` is deployed from `master` as changes land,
 
 ## [Unreleased]
 
+### Added
+- Link previews and search details: the page now has Open Graph and X (Twitter) card tags with the brand social card, a canonical address and its own `robots.txt` and `sitemap.xml`.
+
 ### Changed
 - Follows the December 2026 update to the Nexxus Drako Multimedia design system. The Acknowledgement of Country now also pays respect to Australian South Sea Islander peoples, and the queer-by-design statement drops its em dash, matching the design system word for word.
 - The footer shows the two statements side by side (stacked on phones), each with its flag: the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag, using the official artwork with credits.
