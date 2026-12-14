@@ -7,7 +7,7 @@ The live site at `kac.nexxusdrako.au` is deployed from `master` as changes land,
 ## [Unreleased]
 
 ### Added
-- Link previews and search details: the page now has Open Graph and X (Twitter) card tags with the brand social card, a canonical address, structured data naming the game and Nexxus Drako Multimedia, and its own `robots.txt` and `sitemap.xml`.
+- Link previews and search details: the page now has Open Graph and X (Twitter) card tags with the brand social card, a canonical address and its own `robots.txt` and `sitemap.xml`.
 
 ### Changed
 - Follows the December 2026 update to the Nexxus Drako Multimedia design system. The Acknowledgement of Country now also pays respect to Australian South Sea Islander peoples, and the queer-by-design statement drops its em dash, matching the design system word for word.
