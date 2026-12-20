@@ -7,6 +7,7 @@ The live site at `kac.nexxusdrako.au` is deployed from `master` as changes land,
 ## [Unreleased]
 
 ### Added
+- Structured data (JSON-LD) for the game, its website and Nexxus Drako Multimedia, so search and AI tools can tell what the page is and who makes it.
 - Link previews and search details: the page now has Open Graph and X (Twitter) card tags with the brand social card, a canonical address and its own `robots.txt` and `sitemap.xml`.
 
 ### Changed

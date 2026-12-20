@@ -22,6 +22,63 @@
   <meta name="twitter:description" content="A cricket card game by Pyra Drake. Play solo innings, one-off matches, leagues, cups, Majors and Worlds on a paper scorebook.">
   <meta name="twitter:image" content="https://kac.nexxusdrako.au/og-card.png">
   <meta name="twitter:image:alt" content="King and Ace Cricket, a cricket card game by Pyra Drake">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nexxusdrako.au/#organization",
+        "name": "Nexxus Drako Multimedia",
+        "url": "https://nexxusdrako.au/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nexxusdrako.au/assets/brand/ndm-horizontal-gold.webp",
+          "width": 900,
+          "height": 300
+        },
+        "email": "nexxus@nexxusdrako.au",
+        "description": "Nexxus Drako Multimedia is the brand and creative studio of Pyra Drake in Brisbane, Australia: games and mods, music as Itavrnai Protocol, board game designs and design work.",
+        "founder": { "@id": "https://nexxusdrako.au/#person" },
+        "sameAs": [
+          "https://github.com/NexxusDrakoMultimedia",
+          "https://twitch.tv/nexxus_drako",
+          "https://youtube.com/@nexxusdrako",
+          "https://bsky.app/profile/nexxusdrako.au",
+          "https://www.linkedin.com/company/nexxus-drako-multimedia"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://nexxusdrako.au/#person",
+        "name": "Pyra Drake",
+        "alternateName": "Nexxus Drako",
+        "url": "https://nexxusdrako.au/",
+        "worksFor": { "@id": "https://nexxusdrako.au/#organization" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kac.nexxusdrako.au/#website",
+        "url": "https://kac.nexxusdrako.au/",
+        "name": "King and Ace Cricket",
+        "inLanguage": "en-AU",
+        "publisher": { "@id": "https://nexxusdrako.au/#organization" }
+      },
+      {
+        "@type": "Game",
+        "@id": "https://kac.nexxusdrako.au/#game",
+        "name": "King and Ace Cricket",
+        "url": "https://kac.nexxusdrako.au/",
+        "sameAs": "https://github.com/NexxusDrakoMultimedia/king-ace-cricket",
+        "image": "https://kac.nexxusdrako.au/og-card.png",
+        "description": "A cricket card game by Pyra Drake. Play solo innings, one-off matches, leagues, cups, Majors and Worlds on a paper scorebook.",
+        "inLanguage": "en-AU",
+        "author": { "@id": "https://nexxusdrako.au/#person" },
+        "publisher": { "@id": "https://nexxusdrako.au/#organization" }
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
