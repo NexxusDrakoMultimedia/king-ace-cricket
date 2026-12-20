@@ -371,7 +371,8 @@ test("strength can be turned on per team and per competition", async () => {
 
 test("the pages ship no inline scripts or styles, and the brand fonts are self-hosted", () => {
   const html = readFileSync(OUT + "/index.html", "utf8");
-  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/);
+  // A JSON-LD block is data the browser never runs, so the CSP does not apply to it.
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>/);
   assert.doesNotMatch(html, /<style/);
   assert.doesNotMatch(html, /\sstyle=/);
   assert.match(html, /<link rel="stylesheet" href="fonts\.css">/);

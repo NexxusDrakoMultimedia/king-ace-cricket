@@ -230,8 +230,22 @@ test("Clear all saved data does nothing if you say no", async () => {
 
 test("the deployed bundle ships no inline scripts or styles (needed by the CSP)", () => {
   const html = readFileSync(OUT + "/index.html", "utf8");
-  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/);
+  // A JSON-LD block is data the browser never runs, so the CSP does not apply to it.
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>/);
   assert.doesNotMatch(html, /<style/);
   assert.doesNotMatch(html, /\sstyle=/);
   assert.match(readFileSync(OUT + "/_headers", "utf8"), /Content-Security-Policy/);
+});
+
+test("the page carries valid structured data for the game and Nexxus Drako Multimedia", () => {
+  const html = readFileSync(OUT + "/index.html", "utf8");
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  const graph = JSON.parse(blocks[0][1])["@graph"];
+  const byType = (t) => graph.find((n) => n["@type"] === t);
+  const org = byType("Organization");
+  for (const key of ["name", "url", "logo", "description", "founder", "sameAs"]) assert.ok(org[key], `Organization has ${key}`);
+  const game = byType("Game");
+  assert.equal(game.url, "https://kac.nexxusdrako.au/");
+  assert.equal(game.publisher["@id"], org["@id"]);
 });
